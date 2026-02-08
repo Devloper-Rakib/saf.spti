@@ -1,0 +1,101 @@
+@import url('https://fonts.maateen.me/kalpurush/font.css');
+
+.kalpurush{
+    font-family: 'Kalpurush', serif;
+}
+
+.step {
+  display: none;
+}
+.step.active {
+  display: block;
+}
+.preview-box {
+  margin-bottom: 20px;
+}
+label {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+
+/* Submit, nextBtn & prevBtn */
+#submitBtn {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+.nextBtn, .prevBtn{
+      position: fixed;
+    bottom: 10px;
+}
+.nextBtn{
+  right: 50px;
+}
+.prevBtn{
+  right: 150px;
+}
+
+
+/*========= জন্মস্থান (জেলা) =========*/
+.search-container {
+    position: relative;
+}
+
+.results-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none; /* শুরুতে লুকানো থাকবে */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.result-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.result-item:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+/* শুধুমাত্র প্রিন্ট করার সময় এই স্টাইলগুলো কাজ করবে */
+@media print {
+    /* পেপার সাইজ A4 এবং মার্জিন সেট করা */
+    @page {
+        size: A4;
+        margin: 10mm; /* প্রয়োজন অনুযায়ী মার্জিন কমাতে বা বাড়াতে পারেন */
+    }
+
+    body {
+        width: 210mm; /* A4 পেপারের প্রস্থ */
+        height: 297mm; /* A4 পেপারের উচ্চতা */
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact; /* কালার ঠিক রাখার জন্য */
+    }
+
+    /* প্রিন্ট এরিয়া ঠিক করা */
+    #previewArea, 
+    #previewContent {
+        width: 100% !important;
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    /* প্রিন্ট করার সময় বাটনগুলো লুকিয়ে ফেলার জন্য */
+    button {
+        display: none !important;
+    }
+}
